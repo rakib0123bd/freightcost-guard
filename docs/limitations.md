@@ -77,7 +77,8 @@ any output.
   and the `serve` and `validate` CLI commands are not exercised by the suite. All tests
   run on synthetic data.
 * The Dockerfile has been written but never built. `pip install -e .` has not been
-  verified in a clean environment. The CI workflow file has never run.
+  verified in a clean environment. The CI workflow first ran on 2026-12-13 (UTC) and passed on
+  Ubuntu with Python 3.11 and 3.12; it does not build the Docker image.
 * The notebook is committed unexecuted.
 * The API has no authentication, authorisation, rate limiting or multi-tenancy and uses
   a single SQLite file. It is not production-ready.

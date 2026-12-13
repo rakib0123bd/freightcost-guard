@@ -178,9 +178,9 @@ generated data. The near-perfect detection figures are largely by construction
 | Screenshots / demo video | Not yet available |
 | Docker image | Dockerfile written, **never built** |
 | `pip install -e .` | `pyproject.toml` provided, **not verified** in a clean environment |
-| CI | Workflow file provided (`.github/workflows/tests.yml`), **has never run** |
+| CI | GitHub Actions workflow (`.github/workflows/tests.yml`); first run on 2026-12-13 (UTC) passed on Ubuntu with Python 3.11 and 3.12 |
 | Notebook | `notebooks/walkthrough.ipynb` committed **unexecuted** (its code cells were run once as plain Python) |
-| Python 3.11 | Declared as supported; only 3.12 has actually been run |
+| Python 3.11 | Run in CI only (Ubuntu); local development used 3.12 |
 
 ## Repository layout
 
