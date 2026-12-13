@@ -39,7 +39,7 @@ exist, that file will not be created.
 | Artefact | Status |
 |---|---|
 | Archived release with DOI (e.g. Zenodo) | Not yet available |
-| Tagged GitHub release | Not yet available |
-| Dashboard screenshots | Not yet available |
+| Tagged GitHub release | v0.1.0 (December 2026) |
+| Dashboard screenshots | One, of the synthetic sample, in `docs/screenshots/` |
 | Demo video | Not yet available |
 | Adoption / usage statistics | Not yet available |

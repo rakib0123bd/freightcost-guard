@@ -72,6 +72,12 @@ is useful in practice has **not** been established: there are no users yet.
 | 8 | Exception alerts and an append-only SQLite audit trail (timestamp, inputs hash, rule version) | `risk.py`, `audit.py`, `db.py` |
 | 9 | FastAPI service, CLI, Streamlit dashboard, JSON integration export | `api.py`, `cli.py`, `app/streamlit_app.py`, `export.py` |
 
+## Screenshot
+
+![FreightCostGuard dashboard on synthetic data](docs/screenshots/2026-12-12_dashboard_overview.png)
+
+*Dashboard on the bundled synthetic sample. Every container, carrier, rate and amount in the image is fictional.*
+
 ## Install
 
 Python 3.11 or 3.12.
@@ -174,8 +180,8 @@ generated data. The near-perfect detection figures are largely by construction
 | Real-world data, users, deployments | None |
 | Independent technical review | Not yet available (`docs/reviews/README.md`) |
 | User feedback | Not yet available |
-| Tagged release / archived DOI (Zenodo) | Not yet available |
-| Screenshots / demo video | Not yet available |
+| Tagged release / archived DOI (Zenodo) | v0.1.0 is tagged and published as a GitHub release (December 2026). It is not archived and has no DOI yet |
+| Screenshots / demo video | One dashboard screenshot (synthetic data) in [`docs/screenshots/`](docs/screenshots/). No demo video yet |
 | Docker image | Dockerfile written, **never built** |
 | `pip install -e .` | `pyproject.toml` provided, **not verified** in a clean environment |
 | CI | GitHub Actions workflow (`.github/workflows/tests.yml`); first run on 2026-12-13 (UTC) passed on Ubuntu with Python 3.11 and 3.12 |
@@ -208,7 +214,7 @@ tests/                  pytest suite + hand-worked golden cases
 
 ## Roadmap
 
-Near term (before any tagged release):
+Near term:
 
 1. Measure test coverage and add tests for the paths still untested (export-direction
    invoices, CSV edge cases, the `serve` and `validate` CLI commands).

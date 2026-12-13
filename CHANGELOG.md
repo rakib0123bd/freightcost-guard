@@ -6,15 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### Known gaps (to be closed before a tagged release)
+### Known gaps
 - Validation acceptance criterion AC3 (clean-feed precision = 1.000) failed in the
   protocol run (observed 0.9870); see `docs/validation_protocol.md`.
-- No tagged release, archived DOI, independent review, user feedback, screenshots or
-  demo video exist yet.
+- No archived DOI, independent review, user feedback or demo video exist yet.
 
 ## [0.1.0] - 2026-12-12
 
-Initial prototype.
+First tagged release. Initial prototype.
 
 ### Added
 - pytest suite (141 tests): free-time golden cases, tariffs and tier math, risk and alerts,

@@ -86,5 +86,4 @@ any output.
   tamper-evident.
 * Every `/risk`, `/exposure` and `/alerts` call appends one audit row per open clock;
   there is no retention or compaction policy.
-* No independent technical review, user feedback, tagged release, DOI, screenshots or
-  demo video exist yet (see `docs/reviews/README.md`).
+* No independent technical review, user feedback, DOI or demo video exist yet (see `docs/reviews/README.md`).
