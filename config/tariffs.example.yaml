@@ -1,0 +1,117 @@
+# FreightCostGuard - EXAMPLE tariff configuration
+#
+# !!! ILLUSTRATIVE ONLY !!!
+# The carriers below are FICTIONAL and every free-day count, tier breakpoint and
+# per-diem rate is an invented round number chosen to exercise the software.
+# Nothing here is, or is derived from, any real carrier's or terminal's tariff.
+# Replace this file with the terms of your own contracts / published tariffs.
+#
+# Semantics (see docs/methodology.md):
+#   start_event       demurrage only: "available" (container availability date)
+#                     or "discharge" (vessel discharge date). Detention always
+#                     starts from gate-out.
+#   clock_start       "same_day"  -> the start-event day is free day 1
+#                     "next_day"  -> counting starts the day after the event
+#   day_count         how FREE days are counted: "calendar" or "business"
+#                     (business skips Saturdays, Sundays and the holidays below)
+#   charge_day_count  how CHARGEABLE days are counted after free time ends
+#   free_days         per container type, with an optional "default"
+#   tiers             chargeable-day ranges (1-based, inclusive); the last tier
+#                     must be open-ended (to_day: null). Rates are USD per day.
+
+version: "2026.12-illustrative.1"
+currency: USD
+projection_horizon_days: 7
+
+# days_remaining < 0 -> critical; <= high_max_days -> high;
+# <= moderate_max_days -> moderate; otherwise low.
+risk_thresholds:
+  high_max_days: 1
+  moderate_max_days: 3
+
+# Example holiday calendar: U.S. federal holidays (observed dates) for 2026-2027.
+# Real terminals and carriers publish their own holiday schedules - configure yours.
+holidays:
+  - 2026-01-01
+  - 2026-01-19
+  - 2026-02-16
+  - 2026-05-25
+  - 2026-06-19
+  - 2026-07-03
+  - 2026-09-07
+  - 2026-10-12
+  - 2026-11-11
+  - 2026-11-26
+  - 2026-12-25
+  - 2027-01-01
+  - 2027-01-18
+  - 2027-02-15
+  - 2027-05-31
+  - 2027-06-18
+  - 2027-07-05
+  - 2027-09-06
+  - 2027-10-11
+  - 2027-11-11
+  - 2027-11-25
+  - 2027-12-24
+
+carriers:
+  "Carrier A (illustrative)":
+    demurrage:
+      start_event: available
+      clock_start: next_day
+      day_count: business
+      charge_day_count: calendar
+      free_days: {default: 5, 40RF: 3}
+      tiers:
+        - {from_day: 1, to_day: 4, rates: {20DV: 100, 40DV: 150, 40HC: 150, 45HC: 175, 40RF: 250}}
+        - {from_day: 5, to_day: 9, rates: {20DV: 150, 40DV: 225, 40HC: 225, 45HC: 260, 40RF: 375}}
+        - {from_day: 10, to_day: null, rates: {20DV: 250, 40DV: 350, 40HC: 350, 45HC: 400, 40RF: 550}}
+    detention:
+      clock_start: next_day
+      day_count: calendar
+      charge_day_count: calendar
+      free_days: {default: 4, 40RF: 3}
+      tiers:
+        - {from_day: 1, to_day: 5, rates: {20DV: 75, 40DV: 110, 40HC: 110, 45HC: 125, 40RF: 200}}
+        - {from_day: 6, to_day: null, rates: {20DV: 125, 40DV: 180, 40HC: 180, 45HC: 200, 40RF: 320}}
+
+  "Carrier B (illustrative)":
+    demurrage:
+      start_event: available
+      clock_start: same_day
+      day_count: calendar
+      charge_day_count: calendar
+      free_days: {default: 4, 40RF: 2}
+      tiers:
+        - {from_day: 1, to_day: 3, rates: {20DV: 120, 40DV: 170, 40HC: 170, 45HC: 190, 40RF: 280}}
+        - {from_day: 4, to_day: 7, rates: {20DV: 180, 40DV: 260, 40HC: 260, 45HC: 290, 40RF: 420}}
+        - {from_day: 8, to_day: null, rates: {20DV: 300, 40DV: 400, 40HC: 400, 45HC: 450, 40RF: 600}}
+    detention:
+      clock_start: same_day
+      day_count: business
+      charge_day_count: calendar
+      free_days: {default: 5, 40RF: 4}
+      tiers:
+        - {from_day: 1, to_day: 4, rates: {20DV: 90, 40DV: 130, 40HC: 130, 45HC: 150, 40RF: 220}}
+        - {from_day: 5, to_day: null, rates: {20DV: 140, 40DV: 200, 40HC: 200, 45HC: 230, 40RF: 340}}
+
+  "Carrier C (illustrative)":
+    demurrage:
+      start_event: discharge
+      clock_start: next_day
+      day_count: calendar
+      charge_day_count: calendar
+      free_days: {default: 6, 40RF: 4}
+      tiers:
+        - {from_day: 1, to_day: 5, rates: {default: 140, 20DV: 95, 40RF: 260}}
+        - {from_day: 6, to_day: null, rates: {default: 280, 20DV: 190, 40RF: 500}}
+    detention:
+      clock_start: next_day
+      day_count: business
+      charge_day_count: business
+      free_days: {default: 4}
+      tiers:
+        - {from_day: 1, to_day: 3, rates: {default: 120, 20DV: 85, 40RF: 210}}
+        - {from_day: 4, to_day: 8, rates: {default: 190, 20DV: 130, 40RF: 330}}
+        - {from_day: 9, to_day: null, rates: {default: 300, 20DV: 210, 40RF: 480}}

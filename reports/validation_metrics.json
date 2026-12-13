@@ -1,0 +1,366 @@
+{
+  "schema": "freightcostguard.validation_metrics/v1",
+  "generated_at": "2026-12-13T03:35:18+00:00",
+  "package_version": "0.1.0",
+  "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+  "data_label": "synthetic",
+  "disclaimer": "All inputs are synthetic and all tariffs are illustrative. These metrics describe software behaviour on generated data; they are not evidence of real-world accuracy or savings.",
+  "protocol": {
+    "as_of": "2026-12-01",
+    "seed": 20261212,
+    "n_scenarios": 2000,
+    "degrade_rate": 0.1,
+    "headline_response_probability": 0.6,
+    "headline_lead_days": 1,
+    "grid_response_probability": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "grid_lead_days": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "deadline_accuracy_golden": {
+    "cases": 23,
+    "matched": 23,
+    "accuracy": 1.0,
+    "failures": {}
+  },
+  "reference_agreement": {
+    "pairs": 4000,
+    "agree": 4000,
+    "agreement": 1.0,
+    "disagreement_examples": []
+  },
+  "risk_detection_clean": {
+    "scenarios": 2000,
+    "open_clocks_truth": 587,
+    "at_risk": {
+      "tp": 228,
+      "fp": 3,
+      "fn": 0,
+      "tn": 1769,
+      "recall": 1.0,
+      "precision": 0.987012987012987
+    },
+    "at_risk_degraded_subset": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "recall": null,
+      "precision": null
+    },
+    "degraded_records": 0,
+    "by_issue": {},
+    "level_accuracy": 1.0
+  },
+  "risk_detection_degraded": {
+    "scenarios": 2000,
+    "open_clocks_truth": 587,
+    "at_risk": {
+      "tp": 228,
+      "fp": 8,
+      "fn": 0,
+      "tn": 1764,
+      "recall": 1.0,
+      "precision": 0.9661016949152542
+    },
+    "at_risk_degraded_subset": {
+      "tp": 12,
+      "fp": 5,
+      "fn": 0,
+      "tn": 82,
+      "recall": 1.0,
+      "precision": 0.7058823529411765
+    },
+    "degraded_records": 99,
+    "by_issue": {
+      "missing_available_date": {
+        "records": 88,
+        "fp": 0,
+        "fn": 0
+      },
+      "stale_gate_out": {
+        "records": 11,
+        "fp": 5,
+        "fn": 0
+      }
+    },
+    "level_accuracy": 0.9863713798977853
+  },
+  "billing": {
+    "invoices": 751,
+    "unmatched_invoices": 0,
+    "discrepancy": {
+      "tp": 174,
+      "fp": 5,
+      "fn": 0,
+      "tn": 572,
+      "recall": 1.0,
+      "precision": 0.9720670391061452
+    },
+    "discrepancy_false_positives_on_degraded_records": 5,
+    "discrepancy_by_injected_kind": {
+      "rounding_noise": {
+        "invoices": 62,
+        "labelled_discrepant": 0,
+        "flagged": 0
+      },
+      "none": {
+        "invoices": 514,
+        "labelled_discrepant": 0,
+        "flagged": 5
+      },
+      "extra_days": {
+        "invoices": 57,
+        "labelled_discrepant": 57,
+        "flagged": 57
+      },
+      "short_free_time": {
+        "invoices": 52,
+        "labelled_discrepant": 52,
+        "flagged": 52
+      },
+      "inflated_rate": {
+        "invoices": 66,
+        "labelled_discrepant": 65,
+        "flagged": 65
+      }
+    },
+    "incomplete": {
+      "tp": 150,
+      "fp": 0,
+      "fn": 0,
+      "tn": 601,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "invoices_with_missing_elements": 150,
+    "missing_element_exact_match": 1.0,
+    "late_issuance": {
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "tn": 690,
+      "recall": 1.0,
+      "precision": 1.0
+    }
+  },
+  "simulation": {
+    "label": "SIMULATION on synthetic data - not evidence of real-world savings",
+    "assumptions": [
+      "No monitoring: pickup and empty return occur on the generator's natural dates.",
+      "Act on alerts: on the first high/critical day an alert is raised; with probability p the team completes the move lead_days after the alert unless the natural date is earlier.",
+      "Street dwell time is preserved when pickup moves earlier.",
+      "No detention alert when the gate-out event never reaches the system (injected feed issue).",
+      "No trucking capacity, appointment, congestion or expediting-cost model.",
+      "p and lead_days are assumed, not measured; the avoided percentage mostly restates them."
+    ],
+    "headline": {
+      "p_response": 0.6,
+      "lead_days": 1,
+      "baseline_cost_usd": 1151020.0,
+      "monitored_cost_usd": 473205.0,
+      "avoided_cost_usd": 677815.0,
+      "avoided_pct": 58.89,
+      "clocks_acted_on": 812
+    },
+    "grid": [
+      {
+        "p_response": 0.25,
+        "lead_days": 0,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 834030.0,
+        "avoided_cost_usd": 316990.0,
+        "avoided_pct": 27.54,
+        "clocks_acted_on": 455
+      },
+      {
+        "p_response": 0.25,
+        "lead_days": 1,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 833380.0,
+        "avoided_cost_usd": 317640.0,
+        "avoided_pct": 27.6,
+        "clocks_acted_on": 366
+      },
+      {
+        "p_response": 0.25,
+        "lead_days": 2,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 886840.0,
+        "avoided_cost_usd": 264180.0,
+        "avoided_pct": 22.95,
+        "clocks_acted_on": 298
+      },
+      {
+        "p_response": 0.25,
+        "lead_days": 3,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 928045.0,
+        "avoided_cost_usd": 222975.0,
+        "avoided_pct": 19.37,
+        "clocks_acted_on": 241
+      },
+      {
+        "p_response": 0.5,
+        "lead_days": 0,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 571630.0,
+        "avoided_cost_usd": 579390.0,
+        "avoided_pct": 50.34,
+        "clocks_acted_on": 878
+      },
+      {
+        "p_response": 0.5,
+        "lead_days": 1,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 570430.0,
+        "avoided_cost_usd": 580590.0,
+        "avoided_pct": 50.44,
+        "clocks_acted_on": 700
+      },
+      {
+        "p_response": 0.5,
+        "lead_days": 2,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 669275.0,
+        "avoided_cost_usd": 481745.0,
+        "avoided_pct": 41.85,
+        "clocks_acted_on": 554
+      },
+      {
+        "p_response": 0.5,
+        "lead_days": 3,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 744295.0,
+        "avoided_cost_usd": 406725.0,
+        "avoided_pct": 35.34,
+        "clocks_acted_on": 445
+      },
+      {
+        "p_response": 0.75,
+        "lead_days": 0,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 293100.0,
+        "avoided_cost_usd": 857920.0,
+        "avoided_pct": 74.54,
+        "clocks_acted_on": 1278
+      },
+      {
+        "p_response": 0.75,
+        "lead_days": 1,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 291970.0,
+        "avoided_cost_usd": 859050.0,
+        "avoided_pct": 74.63,
+        "clocks_acted_on": 1017
+      },
+      {
+        "p_response": 0.75,
+        "lead_days": 2,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 435480.0,
+        "avoided_cost_usd": 715540.0,
+        "avoided_pct": 62.17,
+        "clocks_acted_on": 790
+      },
+      {
+        "p_response": 0.75,
+        "lead_days": 3,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 543090.0,
+        "avoided_cost_usd": 607930.0,
+        "avoided_pct": 52.82,
+        "clocks_acted_on": 637
+      },
+      {
+        "p_response": 1.0,
+        "lead_days": 0,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 10030.0,
+        "avoided_cost_usd": 1140990.0,
+        "avoided_pct": 99.13,
+        "clocks_acted_on": 1691
+      },
+      {
+        "p_response": 1.0,
+        "lead_days": 1,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 10160.0,
+        "avoided_cost_usd": 1140860.0,
+        "avoided_pct": 99.12,
+        "clocks_acted_on": 1353
+      },
+      {
+        "p_response": 1.0,
+        "lead_days": 2,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 199880.0,
+        "avoided_cost_usd": 951140.0,
+        "avoided_pct": 82.63,
+        "clocks_acted_on": 1055
+      },
+      {
+        "p_response": 1.0,
+        "lead_days": 3,
+        "baseline_cost_usd": 1151020.0,
+        "monitored_cost_usd": 341335.0,
+        "avoided_cost_usd": 809685.0,
+        "avoided_pct": 70.34,
+        "clocks_acted_on": 852
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "criterion": "Golden cases: 100% exact match",
+      "observed": "23/23 matched",
+      "passed": true
+    },
+    {
+      "id": "AC2",
+      "criterion": "Production vs reference agreement = 100%",
+      "observed": "4000/4000 pairs agree",
+      "passed": true
+    },
+    {
+      "id": "AC3",
+      "criterion": "Clean feed: at-risk recall = 1, precision = 1, level accuracy = 100%",
+      "observed": "recall 1.0000, precision 0.9870, level accuracy 1.0000",
+      "passed": false
+    },
+    {
+      "id": "AC4",
+      "criterion": "Degraded feed: at-risk recall >= 0.95 and precision >= 0.90",
+      "observed": "recall 1.0000, precision 0.9661 (FP 8, FN 0)",
+      "passed": true
+    },
+    {
+      "id": "AC5",
+      "criterion": "Billing discrepancy: recall >= 0.98 and precision >= 0.90",
+      "observed": "recall 1.0000, precision 0.9721 (FP 5, FN 0)",
+      "passed": true
+    },
+    {
+      "id": "AC6",
+      "criterion": "Completeness and late issuance: recall = 1, precision = 1; element exact match = 100%",
+      "observed": "incomplete recall 1.0000 / precision 1.0000; element exact match 1.0000; late recall 1.0000 / precision 1.0000",
+      "passed": true
+    },
+    {
+      "id": "AC7",
+      "criterion": "Simulation sanity: monitored <= baseline in every grid cell; reproducible from seed",
+      "observed": "16/16 cells OK; repeat run identical: True",
+      "passed": true
+    }
+  ],
+  "all_criteria_passed": false
+}

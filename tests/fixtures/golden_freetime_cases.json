@@ -1,0 +1,222 @@
+{
+  "description": "Hand-worked golden cases for free-time / last-free-day / tiered charge arithmetic. Expected values were derived by hand from a 2026-2027 calendar BEFORE the implementation was run against them; the 'reasoning' field records the derivation. All containers, events and rates are synthetic and illustrative.",
+  "data_label": "synthetic",
+  "calendar_notes": "2026-11-01 is a Sunday. Holidays used: 2026-11-11 (Wed), 2026-11-26 (Thu), 2026-12-25 (Fri), 2027-01-01 (Fri). Weekends are Saturday and Sunday.",
+  "holidays": ["2026-11-11", "2026-11-26", "2026-12-25", "2027-01-01"],
+  "projection_horizon_days": 7,
+  "risk_thresholds": {"high_max_days": 1, "moderate_max_days": 3},
+  "tiers": [
+    {"from_day": 1, "to_day": 4, "rate": 100},
+    {"from_day": 5, "to_day": 9, "rate": 200},
+    {"from_day": 10, "to_day": null, "rate": 400}
+  ],
+  "cases": [
+    {
+      "id": "G01", "title": "Calendar days, clock starts same day, picked up on last free day",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-06", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-06", "chargeable_days": 0, "accrued_charge_usd": 0.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Mon Nov 2, same-day start: free days are Nov 2,3,4,5,6. Last free day Fri Nov 6. Gate-out on Nov 6 is within free time, so 0 chargeable days."
+    },
+    {
+      "id": "G02", "title": "Calendar days, clock starts next day, free time spans a weekend",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-10", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-07", "chargeable_days": 3, "accrued_charge_usd": 300.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Mon Nov 2, next-day start: free days Nov 3,4,5,6,7 (Sat counts under calendar counting). LFD Sat Nov 7. Chargeable days Nov 8,9,10 = 3 days, all in tier 1: 3 x 100 = 300."
+    },
+    {
+      "id": "G03", "title": "Business days with a weekend and a mid-week holiday inside free time",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "business", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-05", "available_date": "2026-11-05", "gate_out_date": "2026-11-12", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-12", "chargeable_days": 0, "accrued_charge_usd": 0.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Thu Nov 5, same-day start. Business free days: Thu 5 (1), Fri 6 (2), skip Sat 7/Sun 8, Mon 9 (3), Tue 10 (4), skip Wed 11 holiday, Thu 12 (5). LFD Thu Nov 12; gate-out that day, 0 chargeable."
+    },
+    {
+      "id": "G04", "title": "Business days, next-day start landing on a weekend, holiday skipped, exactly fills tier 1",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 4, "day_count": "business", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-20", "available_date": "2026-11-20", "gate_out_date": "2026-12-01", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-27", "chargeable_days": 4, "accrued_charge_usd": 400.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Fri Nov 20, next-day start is Sat Nov 21 (not a business day). Business free days: Mon 23 (1), Tue 24 (2), Wed 25 (3), skip Thu 26 holiday, Fri 27 (4). LFD Fri Nov 27. Chargeable calendar days Nov 28, 29, 30, Dec 1 = 4, all tier 1: 4 x 100 = 400."
+    },
+    {
+      "id": "G05", "title": "Tier boundary: first day of tier 2",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-12", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-07", "chargeable_days": 5, "accrued_charge_usd": 600.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "LFD Nov 7 (as G02). Chargeable Nov 8..12 = 5 days: days 1-4 at 100 = 400, day 5 at 200 = 200. Total 600."
+    },
+    {
+      "id": "G06", "title": "Tier boundary: last day of tier 2",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-16", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-07", "chargeable_days": 9, "accrued_charge_usd": 1400.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "LFD Nov 7. Chargeable Nov 8..16 = 9 days: 4 x 100 + 5 x 200 = 400 + 1000 = 1400."
+    },
+    {
+      "id": "G07", "title": "Tier boundary: first day of open-ended tier 3",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-17", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-07", "chargeable_days": 10, "accrued_charge_usd": 1800.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "LFD Nov 7. Chargeable Nov 8..17 = 10 days: 4 x 100 + 5 x 200 + 1 x 400 = 1800."
+    },
+    {
+      "id": "G08", "title": "Deep into tier 3",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-18", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-07", "chargeable_days": 11, "accrued_charge_usd": 2200.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "LFD Nov 7. Chargeable Nov 8..18 = 11 days: 400 + 1000 + 2 x 400 = 2200."
+    },
+    {
+      "id": "G09", "title": "Open clock, free time expired (critical), accrual and 7-day projection",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 4, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-20", "available_date": "2026-11-20", "gate_out_date": null, "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "open", "free_time_expires": "2026-11-24", "chargeable_days": 7, "accrued_charge_usd": 1000.0, "projected_charge_usd": 3400.0, "days_remaining": -7, "risk_level": "critical"},
+      "reasoning": "Available Fri Nov 20, next-day start: free days Nov 21,22,23,24. LFD Tue Nov 24. As of Dec 1 the container is still at the terminal: Nov 24 - Dec 1 = -7 days remaining (expired). Accrued days Nov 25..Dec 1 = 7: 4 x 100 + 3 x 200 = 1000. Projection through Dec 8 (as_of + 7): 14 days = 400 + 1000 + 5 x 400 = 3400."
+    },
+    {
+      "id": "G10", "title": "Open clock, today is the last free day (high)",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 3, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-29", "available_date": "2026-11-29", "gate_out_date": null, "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "open", "free_time_expires": "2026-12-01", "chargeable_days": 0, "accrued_charge_usd": 0.0, "projected_charge_usd": 1000.0, "days_remaining": 0, "risk_level": "high"},
+      "reasoning": "Available Sun Nov 29, same-day start, calendar: free days Nov 29, 30, Dec 1. LFD Dec 1 = as_of, so 0 days remaining -> high (<= 1). Nothing accrued. Projection through Dec 8: 7 days = 4 x 100 + 3 x 200 = 1000."
+    },
+    {
+      "id": "G11", "title": "Open clock, 2 days remaining (moderate)",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-29", "available_date": "2026-11-29", "gate_out_date": null, "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "open", "free_time_expires": "2026-12-03", "chargeable_days": 0, "accrued_charge_usd": 0.0, "projected_charge_usd": 600.0, "days_remaining": 2, "risk_level": "moderate"},
+      "reasoning": "Free days Nov 29, 30, Dec 1, 2, 3. LFD Dec 3, 2 days after as_of -> moderate (2-3). Projection through Dec 8: Dec 4..8 = 5 days = 400 + 200 = 600."
+    },
+    {
+      "id": "G12", "title": "Open clock, 4 days remaining (low)",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 7, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-29", "available_date": "2026-11-29", "gate_out_date": null, "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "open", "free_time_expires": "2026-12-05", "chargeable_days": 0, "accrued_charge_usd": 0.0, "projected_charge_usd": 300.0, "days_remaining": 4, "risk_level": "low"},
+      "reasoning": "Free days Nov 29 .. Dec 5 (7 days). LFD Dec 5, 4 days after as_of -> low (> 3). Projection through Dec 8: Dec 6, 7, 8 = 3 days = 300."
+    },
+    {
+      "id": "G13", "title": "Weekend availability with business-day free time AND business-day charging",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 3, "day_count": "business", "clock_start": "same_day", "charge_day_count": "business"},
+      "events": {"discharge_date": "2026-11-13", "available_date": "2026-11-14", "gate_out_date": "2026-11-21", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-18", "chargeable_days": 2, "accrued_charge_usd": 200.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Sat Nov 14 (not a business day). Business free days: Mon 16 (1), Tue 17 (2), Wed 18 (3). LFD Wed Nov 18. Gate-out Sat Nov 21; chargeable business days after LFD: Thu 19, Fri 20 (Sat 21 does not count) = 2 days = 200."
+    },
+    {
+      "id": "G14", "title": "Christmas holiday and year boundary",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 3, "day_count": "business", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-12-22", "available_date": "2026-12-23", "gate_out_date": "2027-01-02", "empty_return_date": null},
+      "as_of": "2027-01-05",
+      "expected": {"status": "closed", "free_time_expires": "2026-12-29", "chargeable_days": 4, "accrued_charge_usd": 400.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Wed Dec 23, next-day start Thu Dec 24. Business free days: Thu Dec 24 (1), skip Fri Dec 25 holiday, skip Sat 26/Sun 27, Mon Dec 28 (2), Tue Dec 29 (3). LFD Dec 29. Chargeable calendar days Dec 30, Dec 31, Jan 1, Jan 2 = 4 (the Jan 1 holiday still counts because charging is by calendar day) = 400."
+    },
+    {
+      "id": "G15", "title": "Partial data: availability date missing, falls back to discharge date with a flag",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 4, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-16", "available_date": null, "gate_out_date": "2026-11-21", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-19", "chargeable_days": 2, "accrued_charge_usd": 200.0, "days_remaining": null, "risk_level": null, "flags": ["START_ASSUMED_FROM_DISCHARGE"]},
+      "reasoning": "No availability date, so the clock is assumed to start at discharge (Mon Nov 16) and the record is flagged. Free days Nov 16,17,18,19. LFD Nov 19. Chargeable Nov 20, 21 = 2 days = 200."
+    },
+    {
+      "id": "G16", "title": "Partial data: no discharge or availability event at all",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 4, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": null, "available_date": null, "gate_out_date": null, "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "not_started", "free_time_expires": null, "chargeable_days": 0, "accrued_charge_usd": 0.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "With no start event the clock cannot be computed. The system must not invent a deadline: status not_started, no last free day, no risk level."
+    },
+    {
+      "id": "G17", "title": "Detention: gate-out to empty return, calendar days, next-day start",
+      "charge_type": "detention",
+      "rule": {"free_days": 4, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-09", "available_date": "2026-11-10", "gate_out_date": "2026-11-13", "empty_return_date": "2026-11-20"},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-17", "chargeable_days": 3, "accrued_charge_usd": 300.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Gate-out Fri Nov 13, next-day start: free days Nov 14,15,16,17. LFD Tue Nov 17. Empty returned Nov 20: chargeable Nov 18,19,20 = 3 days = 300."
+    },
+    {
+      "id": "G18", "title": "Zero free days",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 0, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-10", "available_date": "2026-11-10", "gate_out_date": "2026-11-10", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-09", "chargeable_days": 1, "accrued_charge_usd": 100.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "With 0 free days and a same-day start on Nov 10, free time is treated as having expired the day before (Nov 9). Gate-out Nov 10 is the first chargeable day: 1 x 100 = 100."
+    },
+    {
+      "id": "G19", "title": "Early pickup well inside business-day free time",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "business", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-02", "available_date": "2026-11-02", "gate_out_date": "2026-11-04", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-09", "chargeable_days": 0, "accrued_charge_usd": 0.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Available Mon Nov 2, next-day start. Business free days: Tue 3, Wed 4, Thu 5, Fri 6, Mon 9. LFD Mon Nov 9. Gate-out Nov 4 is before LFD: 0 chargeable days."
+    },
+    {
+      "id": "G20", "title": "Detention open clock across Thanksgiving, business-day free time, LFD is today",
+      "charge_type": "detention",
+      "rule": {"free_days": 4, "day_count": "business", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-19", "available_date": "2026-11-20", "gate_out_date": "2026-11-24", "empty_return_date": null},
+      "as_of": "2026-11-30",
+      "expected": {"status": "open", "free_time_expires": "2026-11-30", "chargeable_days": 0, "accrued_charge_usd": 0.0, "projected_charge_usd": 1000.0, "days_remaining": 0, "risk_level": "high"},
+      "reasoning": "Gate-out Tue Nov 24, same-day start. Business free days: Tue 24 (1), Wed 25 (2), skip Thu 26 holiday, Fri 27 (3), skip Sat 28/Sun 29, Mon 30 (4). LFD Mon Nov 30 = as_of -> 0 days remaining -> high. Projection through Dec 7: Dec 1..7 = 7 calendar days = 400 + 600 = 1000."
+    },
+    {
+      "id": "G21", "title": "Detention clock has not started (container still at terminal)",
+      "charge_type": "detention",
+      "rule": {"free_days": 4, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-27", "available_date": "2026-11-28", "gate_out_date": null, "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "not_started", "free_time_expires": null, "chargeable_days": 0, "accrued_charge_usd": 0.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Detention runs from gate-out; there is no gate-out yet, so the detention clock has not started."
+    },
+    {
+      "id": "G22", "title": "As-of semantics: an event dated after as_of has not happened yet",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "available", "free_days": 5, "day_count": "calendar", "clock_start": "same_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-27", "available_date": "2026-11-27", "gate_out_date": "2026-12-03", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "open", "free_time_expires": "2026-12-01", "chargeable_days": 0, "accrued_charge_usd": 0.0, "projected_charge_usd": 1000.0, "days_remaining": 0, "risk_level": "high"},
+      "reasoning": "Available Fri Nov 27, same-day start, calendar: free days Nov 27,28,29,30, Dec 1. LFD Dec 1. The recorded gate-out (Dec 3) is after as_of (Dec 1) so, as of Dec 1, the clock is still open with 0 days remaining -> high. Projection through Dec 8 assumes the clock stays open: 7 days = 1000."
+    },
+    {
+      "id": "G23", "title": "Demurrage clock keyed to discharge rather than availability",
+      "charge_type": "demurrage",
+      "rule": {"start_event": "discharge", "free_days": 6, "day_count": "calendar", "clock_start": "next_day", "charge_day_count": "calendar"},
+      "events": {"discharge_date": "2026-11-04", "available_date": "2026-11-06", "gate_out_date": "2026-11-12", "empty_return_date": null},
+      "as_of": "2026-12-01",
+      "expected": {"status": "closed", "free_time_expires": "2026-11-10", "chargeable_days": 2, "accrued_charge_usd": 200.0, "days_remaining": null, "risk_level": null},
+      "reasoning": "Rule keys the clock to discharge (Wed Nov 4), not availability. Next-day start: free days Nov 5,6,7,8,9,10. LFD Tue Nov 10. Chargeable Nov 11, 12 = 2 days = 200."
+    }
+  ]
+}

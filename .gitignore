@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+.env
+
+# Local SQLite databases (the audit trail lives here at runtime)
+*.db
+*.sqlite
+*.sqlite3
+
+# Local export output (the committed example lives in examples/)
+/container_risk.json

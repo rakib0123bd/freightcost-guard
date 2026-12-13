@@ -1,0 +1,707 @@
+{
+  "data_label": "synthetic",
+  "results": [
+    {
+      "invoice_id": "INV-SYN-000001",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 15,
+      "expected_amount_usd": 3480.0,
+      "billed_amount_usd": 3780.0,
+      "amount_delta_usd": 300.0,
+      "findings": [
+        {
+          "code": "FREE_TIME_END_MISMATCH",
+          "severity": "error",
+          "message": "Invoice free time ends 2026-11-12; recomputed last free day is 2026-11-13.",
+          "citation": null,
+          "fields": [
+            "free_time_end"
+          ]
+        },
+        {
+          "code": "CHARGED_WITHIN_FREE_TIME",
+          "severity": "error",
+          "message": "Charges start 2026-11-13, on or before the recomputed last free day 2026-11-13.",
+          "citation": null,
+          "fields": [
+            "charge_start_date"
+          ]
+        },
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 16 day(s); recomputed 15 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 3,780.00 vs recomputed USD 3,480.00 (over-billed by USD 300.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000002",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 1,
+      "expected_amount_usd": 250.0,
+      "billed_amount_usd": 250.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000003",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 1,
+      "expected_amount_usd": 200.0,
+      "billed_amount_usd": 200.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000004",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 5,
+      "expected_amount_usd": 1000.0,
+      "billed_amount_usd": 1000.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000005",
+      "complete": false,
+      "timely": null,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 9,
+      "expected_amount_usd": 1150.0,
+      "billed_amount_usd": 1400.0,
+      "amount_delta_usd": 250.0,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Invoice date.",
+          "citation": "46 CFR 541.6(b)(1)",
+          "fields": [
+            "invoice_date"
+          ]
+        },
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Applicable detention/demurrage rule (tariff, schedule or contract reference).",
+          "citation": "46 CFR 541.6(c)(2)",
+          "fields": [
+            "tariff_rule_reference"
+          ]
+        },
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 10 day(s); recomputed 9 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 1,400.00 vs recomputed USD 1,150.00 (over-billed by USD 250.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000006",
+      "complete": false,
+      "timely": true,
+      "has_discrepancy": null,
+      "expected_chargeable_days": null,
+      "expected_amount_usd": null,
+      "billed_amount_usd": 1950.0,
+      "amount_delta_usd": null,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Container number(s).",
+          "citation": "46 CFR 541.6(a)(2)",
+          "fields": [
+            "container_id"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000007",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 2,
+      "expected_amount_usd": 260.0,
+      "billed_amount_usd": 260.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000008",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 9,
+      "expected_amount_usd": 3300.0,
+      "billed_amount_usd": 3299.5,
+      "amount_delta_usd": -0.5,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000009",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 2,
+      "expected_amount_usd": 260.0,
+      "billed_amount_usd": 260.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000010",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 5,
+      "expected_amount_usd": 700.0,
+      "billed_amount_usd": 1260.0,
+      "amount_delta_usd": 560.0,
+      "findings": [
+        {
+          "code": "FREE_TIME_END_MISMATCH",
+          "severity": "error",
+          "message": "Invoice free time ends 2026-11-21; recomputed last free day is 2026-11-23.",
+          "citation": null,
+          "fields": [
+            "free_time_end"
+          ]
+        },
+        {
+          "code": "CHARGED_WITHIN_FREE_TIME",
+          "severity": "error",
+          "message": "Charges start 2026-11-22, on or before the recomputed last free day 2026-11-23.",
+          "citation": null,
+          "fields": [
+            "charge_start_date"
+          ]
+        },
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 7 day(s); recomputed 5 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 1,260.00 vs recomputed USD 700.00 (over-billed by USD 560.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000011",
+      "complete": false,
+      "timely": null,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 1,
+      "expected_amount_usd": 280.0,
+      "billed_amount_usd": 280.0,
+      "amount_delta_usd": 0.0,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Specific date(s) for which the charge was assessed.",
+          "citation": "46 CFR 541.6(b)(8)",
+          "fields": [
+            "charge_start_date",
+            "charge_end_date"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000012",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 3,
+      "expected_amount_usd": 330.0,
+      "billed_amount_usd": 550.0,
+      "amount_delta_usd": 220.0,
+      "findings": [
+        {
+          "code": "FREE_TIME_END_MISMATCH",
+          "severity": "error",
+          "message": "Invoice free time ends 2026-11-26; recomputed last free day is 2026-11-28.",
+          "citation": null,
+          "fields": [
+            "free_time_end"
+          ]
+        },
+        {
+          "code": "CHARGED_WITHIN_FREE_TIME",
+          "severity": "error",
+          "message": "Charges start 2026-11-27, on or before the recomputed last free day 2026-11-28.",
+          "citation": null,
+          "fields": [
+            "charge_start_date"
+          ]
+        },
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 5 day(s); recomputed 3 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 550.00 vs recomputed USD 330.00 (over-billed by USD 220.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000013",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 2,
+      "expected_amount_usd": 260.0,
+      "billed_amount_usd": 390.0,
+      "amount_delta_usd": 130.0,
+      "findings": [
+        {
+          "code": "FREE_TIME_END_MISMATCH",
+          "severity": "error",
+          "message": "Invoice free time ends 2026-11-19; recomputed last free day is 2026-11-20.",
+          "citation": null,
+          "fields": [
+            "free_time_end"
+          ]
+        },
+        {
+          "code": "CHARGED_WITHIN_FREE_TIME",
+          "severity": "error",
+          "message": "Charges start 2026-11-20, on or before the recomputed last free day 2026-11-20.",
+          "citation": null,
+          "fields": [
+            "charge_start_date"
+          ]
+        },
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 3 day(s); recomputed 2 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 390.00 vs recomputed USD 260.00 (over-billed by USD 130.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000014",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 4,
+      "expected_amount_usd": 1260.0,
+      "billed_amount_usd": 1260.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000015",
+      "complete": false,
+      "timely": null,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 4,
+      "expected_amount_usd": 880.0,
+      "billed_amount_usd": 880.0,
+      "amount_delta_usd": 0.0,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Invoice date.",
+          "citation": "46 CFR 541.6(b)(1)",
+          "fields": [
+            "invoice_date"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000016",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 9,
+      "expected_amount_usd": 2350.0,
+      "billed_amount_usd": 2350.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000017",
+      "complete": false,
+      "timely": null,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 7,
+      "expected_amount_usd": 1120.0,
+      "billed_amount_usd": 1120.0,
+      "amount_delta_usd": 0.0,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Invoice date.",
+          "citation": "46 CFR 541.6(b)(1)",
+          "fields": [
+            "invoice_date"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000018",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 2,
+      "expected_amount_usd": 340.0,
+      "billed_amount_usd": 340.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000019",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 12,
+      "expected_amount_usd": 1810.0,
+      "billed_amount_usd": 1810.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000020",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 2,
+      "expected_amount_usd": 340.0,
+      "billed_amount_usd": 340.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000021",
+      "complete": false,
+      "timely": false,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 3,
+      "expected_amount_usd": 420.0,
+      "billed_amount_usd": 420.0,
+      "amount_delta_usd": 0.0,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Applicable detention/demurrage rule (tariff, schedule or contract reference).",
+          "citation": "46 CFR 541.6(c)(2)",
+          "fields": [
+            "tariff_rule_reference"
+          ]
+        },
+        {
+          "code": "LATE_ISSUANCE",
+          "severity": "error",
+          "message": "Invoice dated 32 calendar days after the charge was last incurred (window: 30 calendar days).",
+          "citation": "46 CFR 541.7(a)",
+          "fields": [
+            "invoice_date",
+            "charge_end_date"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000022",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 1,
+      "expected_amount_usd": 190.0,
+      "billed_amount_usd": 570.0,
+      "amount_delta_usd": 380.0,
+      "findings": [
+        {
+          "code": "FREE_TIME_END_MISMATCH",
+          "severity": "error",
+          "message": "Invoice free time ends 2026-11-09; recomputed last free day is 2026-11-11.",
+          "citation": null,
+          "fields": [
+            "free_time_end"
+          ]
+        },
+        {
+          "code": "CHARGED_WITHIN_FREE_TIME",
+          "severity": "error",
+          "message": "Charges start 2026-11-10, on or before the recomputed last free day 2026-11-11.",
+          "citation": null,
+          "fields": [
+            "charge_start_date"
+          ]
+        },
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 3 day(s); recomputed 1 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 570.00 vs recomputed USD 190.00 (over-billed by USD 380.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000023",
+      "complete": false,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 3,
+      "expected_amount_usd": 570.0,
+      "billed_amount_usd": 570.0,
+      "amount_delta_usd": 0.0,
+      "findings": [
+        {
+          "code": "MISSING_REQUIRED_ELEMENT",
+          "severity": "error",
+          "message": "Missing: Allowed free time in days.",
+          "citation": "46 CFR 541.6(b)(3)",
+          "fields": [
+            "allowed_free_days"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000024",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 5,
+      "expected_amount_usd": 830.0,
+      "billed_amount_usd": 830.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000025",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 6,
+      "expected_amount_usd": 2100.0,
+      "billed_amount_usd": 2100.25,
+      "amount_delta_usd": 0.25,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000026",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 1,
+      "expected_amount_usd": 170.0,
+      "billed_amount_usd": 170.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000027",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": true,
+      "expected_chargeable_days": 4,
+      "expected_amount_usd": 1260.0,
+      "billed_amount_usd": 1680.0,
+      "amount_delta_usd": 420.0,
+      "findings": [
+        {
+          "code": "BILLED_DAYS_MISMATCH",
+          "severity": "error",
+          "message": "Billed 5 day(s); recomputed 4 chargeable day(s).",
+          "citation": null,
+          "fields": [
+            "billed_days"
+          ]
+        },
+        {
+          "code": "AMOUNT_MISMATCH",
+          "severity": "error",
+          "message": "Billed USD 1,680.00 vs recomputed USD 1,260.00 (over-billed by USD 420.00).",
+          "citation": null,
+          "fields": [
+            "total_amount_usd"
+          ]
+        }
+      ],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000028",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 3,
+      "expected_amount_usd": 390.0,
+      "billed_amount_usd": 390.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000029",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 3,
+      "expected_amount_usd": 360.0,
+      "billed_amount_usd": 360.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    },
+    {
+      "invoice_id": "INV-SYN-000030",
+      "complete": true,
+      "timely": true,
+      "has_discrepancy": false,
+      "expected_chargeable_days": 2,
+      "expected_amount_usd": 340.0,
+      "billed_amount_usd": 340.0,
+      "amount_delta_usd": 0.0,
+      "findings": [],
+      "rule_version": "freightcostguard-0.1.0/tariffs-2026.12-illustrative.1",
+      "disclaimer": "Engineering checklist derived from a reading of 46 CFR Part 541; not legal advice."
+    }
+  ]
+}

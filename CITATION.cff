@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "FreightCostGuard: Detention and Demurrage Risk Management System"
+abstract: >-
+  Open-source research prototype that identifies containers at risk of detention and
+  demurrage charges before contractual free time expires, estimates exposure under
+  configurable tiered tariffs, and checks invoices for information completeness and
+  billing discrepancies. Bundled data is synthetic and bundled tariffs are illustrative.
+type: software
+authors:
+  - family-names: "Hasan"
+    given-names: "Molla Al Rakib"
+version: 0.1.0
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/rakib0123bd/freightcost-guard"
+keywords:
+  - logistics
+  - demurrage
+  - detention
+  - supply chain
+  - container shipping
+# No DOI has been minted yet. A Zenodo DOI will be added here (as an `identifiers`
+# entry) only after an archived release actually exists.
